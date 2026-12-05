@@ -24,7 +24,7 @@ public class OAuth2FailureHandler implements AuthenticationFailureHandler {
 
         // 제공자 오류 본문에는 코드·토큰이 섞일 수 있어 종류만 기록합니다.
         Throwable cause = exception.getCause();
-        String cause Type = cause == null ? "없음" : cause.getClass().getSimpleName();
+        String causeType = cause == null ? "없음" : cause.getClass().getSimpleName();
 
         log.warn("소셜 로그인에 실패했습니다: 예외={}, 원인={}, 설명={}", 
             exception.getClass().getSimpleName(),
