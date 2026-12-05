@@ -51,7 +51,7 @@ spring:
             client-secret: ${KAKAO_CLIENT_SECRET:not-configured}
             client-authentication-method: client_secret_post
             authorization-grant-type: authorization_code
-            redirect-uri: "{FRONTEND_URL:http://localhost:3000}/auth/{registrationId}/callback"
+            redirect-uri: "${FRONTEND_URL:http://localhost:3000}/auth/{registrationId}/callback"
             scope: profile_nickname,account_email
             client-name: Kakao
         provider:
