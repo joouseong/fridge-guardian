@@ -21,8 +21,15 @@ public class OAuth2FailureHandler implements AuthenticationFailureHandler {
     @Override
     public void onAuthenticationFailure(HttpServletRequest request, HttpServletResponse response,
                                         AuthenticationException exception) throws IOException {
+
         // 제공자 오류 본문에는 코드·토큰이 섞일 수 있어 종류만 기록합니다.
-        log.warn("소셜 로그인에 실패했습니다: {}", exception.getClass().getSimpleName());
+        Throwable cause = exception.getCause();
+        String cause Type = cause == null ? "없음" : cause.getClass().getSimpleName();
+
+        log.warn("소셜 로그인에 실패했습니다: 예외={}, 원인={}, 설명={}", 
+            exception.getClass().getSimpleName(),
+            causeType, 
+            exception.getMessage());
         HttpSession session = request.getSession(false);
         if (session != null) session.invalidate();
         response.sendRedirect(props.frontendUrl() + "/login?error=oauth");

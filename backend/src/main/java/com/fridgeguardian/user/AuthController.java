@@ -24,10 +24,13 @@ public class AuthController {
 
     public AuthController(AuthService auth, RefreshTokenService refreshTokens, RefreshCookies cookies, OriginGuard originGuard,
                           @Value("${spring.security.oauth2.client.registration.google.client-id:not-configured}") String googleId,
-                          @Value("${spring.security.oauth2.client.registration.kakao.client-id:not-configured}") String kakaoId) {
+                          @Value("${spring.security.oauth2.client.registration.google.client-secret:not-configured}") String googleSecret,
+                          @Value("${spring.security.oauth2.client.registration.kakao.client-id:not-configured}") String kakaoId,
+                          @Value("${spring.security.oauth2.client.registration.kakao.client-secret:not-configured}") String kakaoSecret
+                          ) {
         this.auth = auth; this.refreshTokens = refreshTokens; this.cookies = cookies; this.originGuard = originGuard;
-        this.googleEnabled = configured(googleId);
-        this.kakaoEnabled = configured(kakaoId);
+        this.googleEnabled = configured(googleId) && configured(googleSecret);
+        this.kakaoEnabled = configured(kakaoId) && configured(kakaoSecret);
     }
 
     /** 키가 설정된 소셜 로그인만 화면에 버튼으로 보여 줄 수 있게 알려 줍니다. */

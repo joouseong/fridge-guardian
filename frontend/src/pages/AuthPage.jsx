@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import BrandMark from '../components/BrandMark.jsx'
 import { ErrorBox, Link } from '../components/UI.jsx'
 import useResource from '../hooks/useResource.js'
@@ -27,6 +27,15 @@ export default function AuthPage({ signup: isSignup, onLogin, onRegistered, init
   const [error, setError] = useState(null)
   const [busy, setBusy] = useState(false)
   const oauthFailed = new URLSearchParams(window.location.search).get('error') === 'oauth'
+
+  useEffect(() => {
+    if (!oauthFailed) return
+
+    const url = new URL(window.location.href)
+    url.searchParams.delete('error')
+    window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`)
+  }, [oauthFailed])
+
   async function submit(event) {
     event.preventDefault()
     setError(null)
